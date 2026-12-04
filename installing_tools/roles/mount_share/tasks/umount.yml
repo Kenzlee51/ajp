@@ -1,10 +1,4 @@
 ---
-- name: installing cifs-utils
-  apt:
-    name: cifs-utils
-    state: present
-    update_cache: yes
-
 - name: forsonas umount
   ansible.posix.mount:
     path: "{{ dir_for_forsonas }}"

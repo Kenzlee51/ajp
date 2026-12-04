@@ -56,6 +56,7 @@
 ### UNMOUNT FORSONAS ###
 
     - name: UNMOUNT forsonas
-      ansible.posix.mount:
-        path: "{{ dir_for_forsonas }}"
-        state: unmounted
+      ansible.builtin.include_role:
+        name: mount_share
+        tasks_from: mount
+        
