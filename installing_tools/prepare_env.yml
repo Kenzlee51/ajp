@@ -8,6 +8,7 @@
 
   roles:
     - role: mount_share
+      task_from: mount
       tags:
         - analyze
         - installation
@@ -58,5 +59,8 @@
     - name: UNMOUNT forsonas
       ansible.builtin.include_role:
         name: mount_share
-        tasks_from: mount
+        tasks_from: umount
+      tags:
+        - analyze
+        - installation
         
