@@ -8,7 +8,7 @@
 
   roles:
     - role: mount_share
-      task_from: mount
+      tasks_from: mount
       tags:
         - analyze
         - installation
@@ -39,12 +39,8 @@
         - sq
 
   tasks:
-#### Подготовка к подключению диска ####
-         
-
-### SVACE STAGE ####
-
-### SVACER STAGE ####
+#### Подготовка к подключению диска - ГОТОВО ####
+         ### SVACER STAGE ####
 
 ### Sentinel STAGE ####
 
@@ -57,7 +53,7 @@
 ### UNMOUNT FORSONAS ###
 
     - name: UNMOUNT forsonas
-      ansible.builtin.include_role:
+      ansible.builtin.import_role:
         name: mount_share
         tasks_from: umount
       tags:
