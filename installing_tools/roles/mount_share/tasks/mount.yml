@@ -1,6 +1,4 @@
 ---
-
----
 - name: installing cifs-utils
   apt:
     name: cifs-utils
