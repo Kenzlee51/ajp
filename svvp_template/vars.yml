@@ -2,7 +2,7 @@
 
 path_to_svvp: "{{ dir_for_forsonas }}/83т4 (АДЛБ.628)/Материалы заявителя/ПО/SVVP/"
 svvp_current_pattern: "[[]CURRENT]_*"
-svvp_dest: "/hume/user/svvp"
+svvp_dest: "/home/user/svvp"
 
 svvp_files:
   - pattern: "12_01_im_pk_svvp_*.iso"
