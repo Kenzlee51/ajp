@@ -79,4 +79,12 @@
       ansible.builtin.include_role:
         name: mount_share
         tasks_from: umount
+
+    - name: Устанвока СВПП
+      ansible.builtin.shell: svvp_env_install.sh
+      args:
+        chdir: "{{ svvp_dest }}"
+
+        
+
   
