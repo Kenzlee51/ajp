@@ -1,0 +1,47 @@
+---
+
+# Значения для монтирования forsonas
+dir_for_forsonas: "~/forsonas"
+forsonas_srtification_path: "//192.168.25.230/сертификация"
+forsonas_programms_path: "//192.168.25.230/программное_обеспечение"
+
+# Значения для деплоя ВМ из шаблона
+target_vm_name: "new_vm_from_{{ selected_template }}"
+template_name: "/Datacenter/vm/Шаблоны/Чистые_ОС/debian_13"
+vm_name: "test-vm"
+folder_destination: "/Datacenter/vm/tmp"
+network_name: "VM Network"
+disk_size_gb: "25"
+ram_size_gb: "8"
+num_cpus: "4"
+
+# Параметры севрера
+vcenter_hostname: "192.168.25.123"
+vcenter_username: "kirill_v@vsphere.local"
+vcenter_password: "Zz_123456789"
+vcenter_datacenter: "Datacenter"
+vcenter_datastore: "esxi2_datastore1_8-16TB"
+vcenter_validate_certs: false
+esxi_hostname: "192.168.25.109"
+
+# Общий каталог шаблонов
+template_root: "/Datacenter/vm/Шаблоны"
+# Выбранный шаблон задается при старте
+selected_template: "debian_13"
+
+# Доступные шаблоны
+vm_templates:
+  debian_13:
+    path: "Чистые_ОС/debian_13"
+    guest_id: "other3xLinux64Guest"
+  al_16: 
+    path: "al_16"
+    guest_id: "other26xLinux64Guest"
+  al_166: 
+    path: "AL_SE_1.6_Update6_fakekeys_buildography"
+    guest_id: "other26xLinux64Guest"
+  al_1610: 
+    path: "AL_SE_1.6_Update10_fakekeys_buildography-v2-onlyroot"
+    guest_id: "other26xLinux64Guest"
+
+

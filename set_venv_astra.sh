@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e 
 
-VENV_PATH="/vat/lib/jenkins/venv_astra"
+VENV_PATH="/var/lib/jenkins/venv_astra"
 COLLECTIONS_PATH="/var/lib/jenkins/collections_astra"
 
 # Создаем отдельное окружение для старого Ansible

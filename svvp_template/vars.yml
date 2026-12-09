@@ -1,38 +1,13 @@
----
-# Параметры севрера
-vcenter_hostname: "192.168.25.123"
-vcenter_username: "kirill_v@vsphere.local"
-vcenter_password: "Zz_123456789"
-vcenter_datacenter: "Datacenter"
-vcenter_datastore: "esxi2_datastore1_8-16TB"
-vcenter_validate_certs: false
-esxi_hostname: "192.168.25.109"
+--- 
 
-# Общий каталог шаблонов
-template_root: "/Datacenter/vm/Шаблоны"
+path_to_svvp: "{{ dir_for_forsonas }}/83т4 (АДЛБ.628)/Материалы заявителя/ПО/SVVP/"
+svvp_current_pattern: "[[]CURRENT]_*"
+svvp_dest: "/hume/user/svvp"
 
-# Доступные шаблоны
-vm_templates:
-  debian_13:
-    path: "Чистые_ОС/debian_13"
-    guest_id: "other3xLinux64Guest"
-  al_16: 
-    path: "al_16"
-    guest_id: "other26xLinux64Guest"
-  al_166: 
-    path: "AL_SE_1.6_Update6_fakekeys_buildography"
-    guest_id: "other26xLinux64Guest"
-  al_1610: 
-    path: "AL_SE_1.6_Update10_fakekeys_buildography-v2-onlyroot"
-    guest_id: "other26xLinux64Guest"
-
-# Выбранный шаблон задается при старте
-selected_template: "debian_13"
-
-# Параметры новой машины
-target_vm_name: "new_vm_from_{{ selected_template }}"
-folder_destination: "/Datacenter/vm/tmp"
-network_name: "VM Network"
-disk_size_gb: 100
-ram_size_gb: 8
-num_cpus: 6
+svvp_files:
+  - pattern: "12_01_im_pk_svvp_*.iso"
+    mode: "0644"
+  - pattern: "tpo.install*.iso"
+    mode: "0644"
+  - pattern: "svvp_env_install.sh"
+    mode: "0644"
