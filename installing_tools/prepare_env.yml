@@ -7,6 +7,14 @@
     - vars.yml
     - ../common/vars.yml
 
+    - name: make dir tools
+      ansible.builtin.file:
+        path: "{{ tools_dir }}"
+        state: directory
+        mode: '0755'
+        owner: root
+        group: root
+
   roles:
     - role: mount_share
       tasks_from: mount

@@ -5,14 +5,6 @@
     state: present
     update_cache: yes
 
-- name: make dir tools
-  ansible.builtin.file:
-    path: "{{ tools_dir }}"
-    state: directory
-    mode: '0755'
-    owner: root
-    group: root
-
 - name: make dir forsonas
   ansible.builtin.file:
     path: "{{ dir_for_forsonas }}"
