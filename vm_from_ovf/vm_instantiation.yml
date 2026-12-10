@@ -16,11 +16,12 @@
         password: "{{ vcenter_password }}"
         datacenter: "{{ vcenter_datacenter }}"
         validate_certs: "{{ vcenter_validate_certs }}"
-        state: present
+        state: poweredon
         folder: "{{ folder_destination }}"
-        template: "{{ template_name }}"
+        template: "{{ template_root }}/{{ vm_templates[selected_template].path }}"
         name: "{{ target_vm_name }}"
-        guest_id: "other3xLinux64Guest"
+        guest_id: "{{ vm_templates[selected_template].guest_id }}"
+        # guest_id: "other3xLinux64Guest"
         esxi_hostname: "{{ esxi_hostname }}"
         disk:
         - size_gb: "{{ disk_size_gb }}"
