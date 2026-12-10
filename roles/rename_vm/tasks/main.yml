@@ -1,20 +1,13 @@
 ---
-- name: Переименование инстанса ВМ
-  hosts: localhost
-  connection: local
-  become: false
-  gather_facts: false
-  collections:
-    - community.vmware
-  pre_tasks:
-    - include_vars: ./common/vars.yml
-  tasks:
-    - name: Rename VM
-      community.vmware.vmware_object_rename:
-        hostname: "{{ vcenter_hostname }}"
-        username: "{{ vcenter_username }}"
-        password: "{{ vcenter_password }}"
-        new_name: Fedora_31
-        object_name: "{{ target_vm_name }}"
-        object_type: VirtualMachine
-      delegate_to: localhost
+- name: Rename VM
+  community.vmware.vmware_object_rename:
+    hostname: "{{ vcenter_hostname }}"
+    username: "{{ vcenter_username }}"
+    password: "{{ vcenter_password }}"
+    validate_certs: "{{ vcenter_validate_certs }}"
+    object_name: "{{ rename_old_name }}"
+    new_name: "{{ rename_new_name }}"
+    object_type: VirtualMachine
+  delegate_to: localhost
+  # no_log: true - сркрывает входные параметры и результат выполнения задачи в журнале. Важно для чувствительных данных.
+  no_log: false
