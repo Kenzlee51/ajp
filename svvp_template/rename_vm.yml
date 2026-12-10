@@ -1,7 +1,7 @@
 ---
 
 - name: Rename SVVP VM
-  hosts: localhost
+  hosts: local
   connection: localhost
   become: false
   gather_facts: false

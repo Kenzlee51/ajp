@@ -76,9 +76,11 @@
     - name: Save ip to file
       ansible.builtin.copy:
         content: "{{ detailed_vm_info.instance.ipv4 }}"
-        dest: ./vm_ip.txt
+        dest: "{{ playbook_dir }}/vm_ip.txt"
+        mode: "0644"
 
-    - name: Savce VM name to file
+    - name: Save VM name to file
       ansible.builtin.copy:
-      content: "{{ target_vm_name }}"
-      dest: ./vm_name.txt
+      content: "{{ vm_name }}"
+      dest: "{{ playbook_dir }}/vm_name.txt"
+      mode: "0644"
