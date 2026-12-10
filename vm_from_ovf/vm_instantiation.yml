@@ -77,3 +77,8 @@
       ansible.builtin.copy:
         content: "{{ detailed_vm_info.instance.ipv4 }}"
         dest: ./vm_ip.txt
+
+    - name: Savce VM name to file
+      ansible.builtin.copy:
+      content: "{{ target_vm_name }}"
+      dest: ./vm_name.txt
