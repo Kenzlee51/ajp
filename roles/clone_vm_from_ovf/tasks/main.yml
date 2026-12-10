@@ -29,6 +29,20 @@
   delegate_to: localhost
   register: deploy_v
 
+- name: Connect VM network adapter
+  community.vmware.vmware_guest_network:
+    hostname: "{{ vcenter_hostname }}"
+    username: "{{ vcenter_username }}"
+    password: "{{ vcenter_password }}"
+    validate_certs: "{{ vcenter_validate_certs }}"
+    datacenter: "{{ vcenter_datacenter }}"
+    name: "{{ target_vm_name }}"
+    network_name: "{{ network_name }}"
+    label: "Network adapter 1"
+    connected: true
+    start_connected: true
+    state: present
+    
 - name: get new vm info
   community.vmware.vmware_guest_info:
     hostname: "{{ vcenter_hostname }}"
