@@ -81,6 +81,6 @@
 
     - name: Save VM name to file
       ansible.builtin.copy:
-      content: "{{ vm_name }}"
-      dest: "{{ playbook_dir }}/vm_name.txt"
-      mode: "0644"
+        content: "{{ vm_name }}"
+        dest: "{{ playbook_dir }}/vm_name.txt"
+        mode: "0644"
