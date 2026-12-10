@@ -11,7 +11,7 @@ template_name: "/Datacenter/vm/Шаблоны/Чистые_ОС/debian_13"
 vm_name: "test-vm"
 folder_destination: "/Datacenter/vm/tmp"
 network_name: "VM Network"
-disk_size_gb: "25"
+disk_size_gb: "50"
 ram_size_gb: "8"
 num_cpus: "4"
 
