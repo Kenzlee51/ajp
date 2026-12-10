@@ -7,6 +7,7 @@
     - vars.yml
     - ../common/vars.yml
 
+  pre_tasks:
     - name: make dir tools
       ansible.builtin.file:
         path: "{{ tools_dir }}"

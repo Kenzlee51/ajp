@@ -55,6 +55,22 @@
       loop_control:
         label: "{{ item.item.pattern }}"
 
+    - name: Получаем версии СВВП и сввп/тпо
+      ansible.builtin.set_fact:
+        svvp_version: "{{ svvp_found.results[0].files[0].path | basename | regex_search('[0-9]+(?:[.][0-9]+)+(?=[.]iso$)') }}"
+        tpo_version: "{{ svvp_found.results[1].files[0].path | basename | regex_search('[0-9]+(?:[.][0-9]+)+(?=[.]iso$)') }}"
+
+    - name: Првоеряем корректность полученных версий
+      ansible.builtin.assert:
+        that:
+        - svvp_version | default('', true) | length > 0
+        - tpo_version | default('', true) | length > 0
+        fail_msg: "Не удалось определить версии СВВП и ТПО"
+
+    - name: Новое имя ВМ СВВП
+      ansible.builtin.debug:
+        msg: "{{ svvp_vm_name }}"
+
     - name: Создаем диеркторию для СВВП
       ansible.builtin.file:
         path: "{{ svvp_dest }}"
@@ -81,10 +97,10 @@
         tasks_from: umount
 
     - name: Устанвока СВПП
-      ansible.builtin.shell: svvp_env_install.sh
+      ansible.builtin.command: /bin/bash ./svvp_env_install.sh
       args:
         chdir: "{{ svvp_dest }}"
 
-        
+
 
   
