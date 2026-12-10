@@ -19,7 +19,7 @@
         state: present
         folder: "{{ folder_destination }}"
         template: "{{ template_name }}"
-        name: "{{ vm_name }}"
+        name: "{{ target_vm_name }}"
         guest_id: "other3xLinux64Guest"
         esxi_hostname: "{{ esxi_hostname }}"
         disk:
@@ -62,7 +62,7 @@
         password: "{{ vcenter_password }}"
         datacenter: "{{ vcenter_datacenter }}"
         validate_certs: "{{ vcenter_validate_certs }}"
-        name: "{{ vm_name }}"
+        name: "{{ target_vm_name }}"
       register: detailed_vm_info
       #wait for VM IP address
       until: detailed_vm_info.instance.ipv4 is not none
@@ -81,6 +81,6 @@
 
     - name: Save VM name to file
       ansible.builtin.copy:
-        content: "{{ vm_name }}"
+        content: "{{ target_vm_name }}"
         dest: "{{ playbook_dir }}/vm_name.txt"
         mode: "0644"
