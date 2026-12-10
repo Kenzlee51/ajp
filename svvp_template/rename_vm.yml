@@ -9,6 +9,9 @@
   vars_files:
     - ../common/vars.yml
 
+  vars:
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
+
   roles:
     - rename_vm
     

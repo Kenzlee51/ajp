@@ -8,5 +8,8 @@
   vars_files:
     - ../common/vars.yml
     
+  vars:
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
+
   roles:
     - clone_vm_from_ovf
