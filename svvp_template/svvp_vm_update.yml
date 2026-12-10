@@ -70,6 +70,14 @@
     - name: Новое имя ВМ СВВП
       ansible.builtin.debug:
         msg: "{{ svvp_vm_name }}"
+    
+    - name: Сохраняем имя ВМ СВВП
+      ansible.builtin.copy:
+        content: "{{ svvp_vm_name }}"
+        dest: "{{ paybook_dir }}/vm_new_name.txt"
+        mode: "0644"
+      delegate_to: localhost
+      became: false
 
     - name: Создаем диеркторию для СВВП
       ansible.builtin.file:

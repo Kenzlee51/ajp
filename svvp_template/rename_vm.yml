@@ -1,0 +1,14 @@
+---
+
+- name: Rename SVVP VM
+  hosts: localhost
+  connection: localhost
+  become: false
+  gather_facts: false
+
+  vars_files:
+    - ../common/vars.yml
+
+  roles:
+    - rename_vm
+    
