@@ -1,0 +1,24 @@
+---
+- name: Выключение ВМ
+  community.vmware.vmware_guest:
+    hostname: "{{ vcenter_hostname }}"
+    username: "{{ vcenter_username }}"
+    password: "{{ vcenter_password }}"
+    validate_certs: "{{ vcenter_validate_certs }}"
+    datacenter: "{{ vcenter_datacenter }}"
+    folder: "{{ folder_destination }}"
+    name: "{{ rename_new_name  }}"
+    state: shutdownguest
+    state_change_timeout: 300
+
+- name: Конвертация ВМ в шаблон
+  community.vmware.vmware_guest:
+    hostname: "{{ vcenter_hostname }}"
+    username: "{{ vcenter_username }}"
+    password: "{{ vcenter_password }}"
+    validate_certs: "{{ vcenter_validate_certs }}"
+    datacenter: "{{ vcenter_datacenter }}"
+    folder: "{{ folder_destination }}"
+    name: "{{ rename_new_name  }}"
+    state: present
+    is_template: true
