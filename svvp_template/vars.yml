@@ -5,7 +5,7 @@ svvp_current_pattern: "[[]CURRENT]_*"
 svvp_dest: "/home/user/svvp"
 
 # Шаблонм имени вирутальной машины СВВП
-svvp_vm_name: "SVVP-{{ svvp_version }}-TPO-{{ tpo_version }}"
+svvp_vm_name: "{{ selected_template }}-SVVP-{{ svvp_version }}-TPO-{{ tpo_version }}"
 
 svvp_files:
   - pattern: "12_01_im_pk_svvp_*.iso"
