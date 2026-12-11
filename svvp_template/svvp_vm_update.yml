@@ -7,6 +7,13 @@
     - vars.yml
     - ../common/vars.yml
 
+  pre_tasks:
+    - name: Расширение диска новой ВМ
+      ansible.builtin.command:
+        cmd: /bin/bash /resize_linux.sh --root 100
+      become: true
+
+
   tasks: 
     - name: Mount Forsonas
       ansible.builtin.include_role:
