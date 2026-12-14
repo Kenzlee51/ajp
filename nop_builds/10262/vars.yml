@@ -12,3 +12,4 @@ build_files:
   - "src/12_05_um_pak_czgt_2026.11.11.iso"
   - "src/12_01_im_ospo_opd_2026.11.11.iso"
   - "src/90_01_2_ss_ospo_opd_2026.11.11.iso"
+  - "scripts/prepare_env.sh"
