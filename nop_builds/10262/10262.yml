@@ -7,6 +7,12 @@
   vars_files:
     - vars.yml
 
+  pre_tasks:
+    - name: Расширение диска новой ВМ
+      ansible.builtin.command:
+        cmd: /bin/bash /resize_linux.sh --root 100
+      become: true
+
   tasks:
 
     - name: Создание каталога для материалов сборки
@@ -26,6 +32,12 @@
         timeout: 300
       loop: "{{ build_files }}"
       no_log: true
+
+    - name: Подготовка окружения для сборки
+      ansible.builtin.command:
+        cmd: /bin/bash prepare_env.sh
+        chdir: "{{ src_dir }}"
+      become: true
 
     # Подготовка окружения для сборки
     # Скрипт добавим позже
