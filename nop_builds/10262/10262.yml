@@ -39,9 +39,9 @@
         chdir: "{{ src_dir }}"
       become: true
 
-        - name: Установка НОП
+    - name: Установка НОП
       ansible.builtin.import_role:
-        name: install_nop
+        name: nop_install
 
     - name: Маркировка исходников
       ansible.builtin.import_role:
