@@ -1,0 +1,15 @@
+---
+
+- name: Поиск маркеров в результатах сборки
+  ansible.builtin.command:
+    cmd: >
+      {{ nop_dir }}/nop analyze
+      --project {{ nop_project }}
+      --no-screen
+      {{ nop_binaries }}
+  register: nop_search_result
+  failed_when: nop_search_result.rc not in [0, 5]
+
+- name: Результат поиска маркеров
+  ansible.builtin.debug:
+    var: nop_search_result.stdout_lines

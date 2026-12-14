@@ -1,0 +1,36 @@
+---
+
+- name: Клонирование репозитория НОП
+  ansible.builtin.git:
+    repo: "{{ nop_repo }}"
+    dest: "{{ nop_repo_dir }}"
+    version: "{{ nop_version }}"
+    key_file: "{{ lookup('env', 'NOP_GIT_KEY') }}"
+  delegate_to: localhost
+
+- name: Компиляция НОП для Linux
+  ansible.builtin.command:
+    cmd: /bin/bash build.sh linux
+    chdir: "{{ nop_repo_dir }}"
+  delegate_to: localhost
+
+- name: Создание каталога НОП
+  ansible.builtin.file:
+    path: "{{ nop_dir }}"
+    state: directory
+    mode: '0755'
+
+- name: Копирование НОП на сборочную ВМ
+  ansible.builtin.copy:
+    src: "{{ nop_repo_dir }}/build/linux/nop"
+    dest: "{{ nop_dir }}/nop"
+    mode: '0755'
+
+- name: Проверка версии НОП
+  ansible.builtin.command:
+    cmd: "{{ nop_dir }}/nop version"
+  register: nop_version_result
+
+- name: Вывод версии НОП
+  ansible.builtin.debug:
+    var: nop_version_result.stdout

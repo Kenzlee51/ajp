@@ -1,0 +1,17 @@
+---
+
+- name: Маркировка исходных материалов
+  ansible.builtin.command:
+    cmd: >
+      {{ nop_dir }}/nop mark
+      --init
+      --project {{ nop_project }}
+      --in-place
+      --no-screen
+      {{ nop_sources }}
+  register: nop_marking_result
+  failed_when: nop_marking_result.rc not in [0, 5]
+
+- name: Результат маркировки
+  ansible.builtin.debug:
+    var: nop_marking_result.stdout_lines

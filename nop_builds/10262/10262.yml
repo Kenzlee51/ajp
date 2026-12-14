@@ -39,5 +39,27 @@
         chdir: "{{ src_dir }}"
       become: true
 
+        - name: Установка НОП
+      ansible.builtin.import_role:
+        name: install_nop
+
+    - name: Маркировка исходников
+      ansible.builtin.import_role:
+        name: nop_marking
+
+    - name: Верификация маркировки
+      ansible.builtin.import_role:
+        name: nop_verification
+
+    - name: Сборка изделия
+      ansible.builtin.command:
+        cmd: /bin/bash build.sh
+        chdir: /opt/build
+
+    - name: Поиск маркеров
+      ansible.builtin.import_role:
+        name: nop_search
+
+
     # Подготовка окружения для сборки
     # Скрипт добавим позже

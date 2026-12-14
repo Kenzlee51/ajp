@@ -13,3 +13,13 @@ build_files:
   - "src/12_01_im_ospo_opd_2026.11.11.iso"
   - "src/90_01_2_ss_ospo_opd_2026.11.11.iso"
   - "scripts/prepare_env.sh"
+
+nop_repo: "git@github.com:Kenzlee51/nop.git"
+nop_version: "main"
+
+nop_repo_dir: "{{ lookup('env', 'WORKSPACE') }}/nop-src"
+nop_dir: "/home/user/nop"
+nop_project: "/home/user/nop-10262"
+
+nop_sources: "/opt/build"
+nop_binaries: "/opt/build/bin-root"

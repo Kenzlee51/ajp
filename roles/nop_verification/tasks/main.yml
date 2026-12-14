@@ -1,0 +1,13 @@
+---
+
+- name: Верификация маркировки
+  ansible.builtin.command:
+    cmd: >
+      {{ nop_dir }}/nop verify
+      --project {{ nop_project }}
+      --no-screen
+  register: nop_verification_result
+
+- name: Результат верификации
+  ansible.builtin.debug:
+    var: nop_verification_result.stdout_lines
