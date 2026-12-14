@@ -4,20 +4,28 @@
   hosts: vm
   become: false
 
+  vars_files:
+    - vars.yml
+
   tasks:
 
     - name: Создание каталога для материалов сборки
       ansible.builtin.file:
-        path: /home/user/src
+        path: "{{ src_dir }}"
         state: directory
         mode: '0755'
 
     - name: Скачивание материалов сборки из Nexus
       ansible.builtin.get_url:
-        url: "{{ nexus_url }}"
-        dest: /home/user/src/
+        url: "{{ nexus_url }}/{{ nexus_repository }}/{{ project_version }}/{{ item }}"
+        dest: "{{ src_dir }}/{{ item | basename }}"
+        url_username: "{{ lookup('env', 'NEXUS_USER') }}"
+        url_password: "{{ lookup('env', 'NEXUS_PASS') }}"
+        force_basic_auth: true
         mode: '0644'
         timeout: 300
+      loop: "{{ build_files }}"
+      no_log: true
 
     # Подготовка окружения для сборки
     # Скрипт добавим позже
