@@ -43,5 +43,11 @@ vm_templates:
   al_1610: 
     path: "AL_SE_1.6_Update10_fakekeys_buildography-v2-onlyroot"
     guest_id: "otherLinux64Guest"
+  al_166_svvp:
+    path: "Шаблоны/83t4/al_166-SVVP-1.0.7-TPO-1.0.0"
+    guest_id: "other26xLinux64Guest"
+  al_1610_svvp:
+    path: "Шаблоны/83t4/al_1610-SVVP-1.0.7-TPO-1.0.0"
+    guest_id: "otherLinux64Guest"
 
 

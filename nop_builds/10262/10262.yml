@@ -1,0 +1,23 @@
+---
+
+- name: Подготовка ВМ для сборки изделия
+  hosts: vm
+  become: false
+
+  tasks:
+
+    - name: Создание каталога для материалов сборки
+      ansible.builtin.file:
+        path: /home/user/src
+        state: directory
+        mode: '0755'
+
+    - name: Скачивание материалов сборки из Nexus
+      ansible.builtin.get_url:
+        url: "{{ nexus_url }}"
+        dest: /home/user/src/
+        mode: '0644'
+        timeout: 300
+
+    # Подготовка окружения для сборки
+    # Скрипт добавим позже
