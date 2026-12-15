@@ -22,4 +22,14 @@ nop_dir: "/home/user/nop"
 nop_project: "/home/user/nop-10262"
 
 nop_sources: "/opt/build"
-nop_binaries: "/opt/build/bin-root"
+# Стандартный каталог артефактов стенда
+nop_binaries: "/home/user/artifacts"
+
+# Штатный каталог результатов сборки изделия
+artifact_source_dir: "/opt/build/build/bin-root"
+
+# Обязательные результаты сборки
+expected_artifacts:
+  - "centr-m_ospo-opd-*.tgz"
+  - "centr-m_szp-*.tgz"
+
